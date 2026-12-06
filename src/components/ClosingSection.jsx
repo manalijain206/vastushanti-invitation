@@ -27,6 +27,18 @@ export default function ClosingSection({ config, onShare, onScrollTop }) {
         <div className="invite-card__content">
           <p className="closing-message">{family.closingMessage}</p>
 
+          <figure className="home-photo-card">
+            <div className="home-photo-frame">
+              <img
+                src="/assets/swarnsukh_home.jpg"
+                alt="स्वर्णसुख — वारल परिवाराचे नवे घर"
+                className="home-photo-img"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="home-photo-caption">॥ स्वर्णसुख — आमचे नवे घर ॥</figcaption>
+          </figure>
+
           <OrnamentalDivider />
 
           <p className="closing-salutation-mr">{family.marathiSalutation}</p>
