@@ -2,67 +2,66 @@
   <defs>
     <linearGradient id="ivoryBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFDF8" />
-      <stop offset="100%" stop-color="#F2E8D8" />
+      <stop offset="100%" stop-color="#F2E6D2" />
     </linearGradient>
-    <linearGradient id="antiqueGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#CFA95A" />
-      <stop offset="55%" stop-color="#B0873B" />
-      <stop offset="100%" stop-color="#8C6825" />
+    <linearGradient id="deepGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C99635" />
+      <stop offset="55%" stop-color="#9A6C1B" />
+      <stop offset="100%" stop-color="#764F0F" />
     </linearGradient>
   </defs>
 
-  <!-- आयव्हरी पार्श्वभूमी व सौम्य सुवर्ण चौकट -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ivoryBg)" stroke="#C69F54" stroke-width="2" />
+  <!-- आयव्हरी बॅज व स्पष्ट गडद सुवर्ण चौकट -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#ivoryBg)" stroke="#9A6C1B" stroke-width="3" />
 
-  <!-- डावे व उजवे दोन सेज-ग्रीन पाने -->
+  <!-- डावे व उजवे ठळक सेज-ग्रीन पाने -->
   <path
-    d="M19 48 C11 45, 9 36, 15 31 C19 36, 20 42, 19 48 Z"
-    fill="#5C705D"
+    d="M17 52 C7 48, 5 35, 13 28 C18 35, 19 44, 17 52 Z"
+    fill="#3F5940"
   />
   <path
-    d="M45 48 C53 45, 55 36, 49 31 C45 36, 44 42, 45 48 Z"
-    fill="#708671"
+    d="M47 52 C57 48, 59 35, 51 28 C46 35, 45 44, 47 52 Z"
+    fill="#4D6B4E"
   />
 
-  <!-- पारंपारिक भारतीय घराची सुवर्ण बाह्यरेषा -->
-  <!-- शिखरावरील मंगल बिंदू / कळस -->
-  <circle cx="32" cy="12" r="2.3" fill="url(#antiqueGold)" />
+  <!-- शिखरावरील ठळक कळस -->
+  <circle cx="32" cy="10.5" r="3" fill="url(#deepGold)" />
 
-  <!-- घराचे कमानीदार छप्पर -->
+  <!-- घराचे स्पष्ट व जाड छप्पर -->
   <path
-    d="M12 28.5 Q22 23 32 15.5 Q42 23 52 28.5"
+    d="M8.5 28.5 Q20 22 32 13.5 Q44 22 55.5 28.5"
     fill="none"
-    stroke="url(#antiqueGold)"
-    stroke-width="3.4"
+    stroke="url(#deepGold)"
+    stroke-width="4.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
 
   <!-- घराच्या भिंती व पाया -->
   <path
-    d="M18 26.5 V48 H46 V26.5"
+    d="M16 26 V52 H48 V26"
     fill="none"
-    stroke="url(#antiqueGold)"
-    stroke-width="3.2"
+    stroke="url(#deepGold)"
+    stroke-width="4.4"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
   <line
-    x1="14"
-    y1="48"
-    x2="50"
-    y2="48"
-    stroke="url(#antiqueGold)"
-    stroke-width="3.2"
+    x1="11"
+    y1="52"
+    x2="53"
+    y2="52"
+    stroke="url(#deepGold)"
+    stroke-width="4.4"
     stroke-linecap="round"
   />
 
-  <!-- कमानीदार पारंपारिक मुख्य दरवाजा -->
+  <!-- ठळक कमानीदार दरवाजा -->
   <path
-    d="M27.2 48 V36.5 A4.8 4.8 0 0 1 36.8 36.5 V48"
+    d="M26 52 V37 A6 6 0 0 1 38 37 V52"
     fill="none"
-    stroke="url(#antiqueGold)"
-    stroke-width="2.8"
+    stroke="url(#deepGold)"
+    stroke-width="4"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
