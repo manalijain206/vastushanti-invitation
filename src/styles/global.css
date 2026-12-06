@@ -1,0 +1,1332 @@
+/* ==========================================================================
+   वारल परिवार — वास्तुशांती सस्नेह निमंत्रण
+   पारंपारिक भारतीय सौंदर्य व आधुनिक मिनिमलिस्ट डिझाइन (Pure CSS — No Tailwind)
+   ========================================================================== */
+
+:root {
+  /* मुख्य रंगसंगती */
+  --ivory: #fbf7ef;
+  --ivory-deep: #f6efe2;
+  --cream: #f2e8d8;
+  --beige: #e9decb;
+  --beige-soft: #f0e8da;
+  --parchment: #fffdf8;
+
+  /* सुवर्ण व कांस्य छटा */
+  --gold: #c69f54;
+  --gold-light: #dfc07f;
+  --gold-dark: #9c7936;
+  --gold-glow: rgba(212, 175, 95, 0.28);
+
+  /* सेज ग्रीन (सौम्य हिरवा) */
+  --sage: #5c705d;
+  --sage-dark: #465847;
+  --sage-light: #7c927c;
+  --sage-tint: rgba(92, 112, 93, 0.1);
+
+  /* मजकूर रंग */
+  --ink: #2c241d;
+  --ink-soft: #54493e;
+  --ink-muted: #7a6e61;
+
+  /* बॉर्डर्स व सावल्या */
+  --border-gold: rgba(198, 159, 84, 0.34);
+  --border-gold-strong: rgba(198, 159, 84, 0.58);
+  --shadow-card: 0 22px 55px -18px rgba(74, 56, 32, 0.13), 0 4px 16px -4px rgba(74, 56, 32, 0.06);
+  --shadow-soft: 0 10px 28px -10px rgba(74, 56, 32, 0.12);
+  --shadow-pill: 0 8px 20px -6px rgba(70, 88, 71, 0.28);
+
+  /* फॉन्ट्स */
+  --font-serif-mr: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans-mr: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-signature: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+
+  /* गोलाकार कडा */
+  --radius-card: 28px;
+  --radius-inner: 20px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans-mr);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(223, 192, 127, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 84% 28%, rgba(124, 146, 124, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(223, 192, 127, 0.12) 0%, transparent 50%);
+  color: var(--ink);
+  line-height: 1.75;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* सूक्ष्म कागदाचा पोत (Subtle Ivory Paper Texture) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+  background-image: radial-gradient(rgba(156, 121, 54, 0.12) 0.6px, transparent 0.6px);
+  background-size: 22px 22px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* मुख्य पृष्ठ कंटेनर */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.app-shell--locked {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* निमंत्रणाचा मुख्य भाग (सुरुवातीच्या बटणानंतर प्रकट होणारा) */
+.invitation-flow {
+  position: relative;
+  width: 100%;
+  padding: 2.2rem 1rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  .invitation-flow {
+    padding: 3.5rem 1.5rem 5.5rem;
+    gap: 3.5rem;
+  }
+}
+
+/* प्रत्येक सेक्शन कार्डचा पाया */
+.section-wrapper {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.invite-card {
+  position: relative;
+  background: linear-gradient(168deg, rgba(255, 253, 248, 0.96) 0%, rgba(248, 241, 229, 0.95) 55%, rgba(242, 232, 216, 0.94) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
+  padding: 2.75rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 640px) {
+  .invite-card {
+    padding: 3.35rem 2.5rem;
+  }
+}
+
+/* कार्डमधील आतील सूक्ष्म दुहेरी सुवर्ण चौकट */
+.invite-card__inner-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 159, 84, 0.26);
+  border-radius: calc(var(--radius-card) - 10px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.invite-card__inner-frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.75px dashed rgba(198, 159, 84, 0.22);
+  border-radius: calc(var(--radius-card) - 15px);
+}
+
+.invite-card__content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+/* मंडला वॉटरमार्क */
+.mandala-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 310px;
+  height: 310px;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--gold-dark);
+}
+
+/* फुलांचे कोपरे (Botanical Floral Corners) */
+.floral-corner {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+@media (min-width: 640px) {
+  .floral-corner {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+.floral-corner--tl {
+  top: -4px;
+  left: -4px;
+}
+
+.floral-corner--tr {
+  top: -4px;
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+.floral-corner--bl {
+  bottom: -4px;
+  left: -4px;
+  transform: scaleY(-1);
+}
+
+.floral-corner--br {
+  bottom: -4px;
+  right: -4px;
+  transform: scale(-1, -1);
+}
+
+/* टायपोग्राफी */
+.mantra-line {
+  font-family: var(--font-serif-mr);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-dark);
+  margin-bottom: 0.55rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans-mr);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  background: var(--sage-tint);
+  border: 1px solid rgba(92, 112, 93, 0.2);
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.85rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.7rem, 4.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.section-heading--gold {
+  background: linear-gradient(135deg, #7d5d22 0%, #b78d3d 48%, #856326 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* सुवर्ण विभाजक (Ornamental Golden Divider) */
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.15rem auto 1.45rem;
+  width: min(240px, 78%);
+}
+
+.ornamental-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(198, 159, 84, 0.75) 50%, transparent 100%);
+}
+
+.ornamental-divider__gem {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   ०१. शुभारंभ — संदर्भ व्हिडिओप्रमाणे दरवाजा उघडून आत प्रवेश करणारा अनुभव
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 45%, #fff9ed 0%, #f1e6d4 60%, #e4d6c0 100%);
+}
+
+.archway-viewport {
+  position: relative;
+  width: min(100vw, calc(100dvh * 768 / 1376));
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f5ede0;
+  box-shadow: 0 0 65px rgba(74, 56, 32, 0.16);
+}
+
+@media (max-width: 519px) {
+  .archway-viewport {
+    width: 100vw;
+  }
+}
+
+/* थर १: आतील अंगण, फुलांचे आसन, ३डी तीर्थंकर मूर्ती व मराठी मजकूर */
+.terrace-reveal-stage {
+  position: relative;
+  height: 100%;
+  width: max(100%, calc(100dvh * 768 / 1376));
+  aspect-ratio: 768 / 1376;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.terrace-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* वरच्या मोकळ्या आयव्हरी भागात अगदी मध्यभागी मराठी संदेश */
+.terrace-header-copy {
+  position: absolute;
+  top: 13.5%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(82vw, 315px);
+  z-index: 8;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.terrace-mantra {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(0.84rem, 2.7vw, 0.98rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.42rem;
+}
+
+.terrace-family-lead {
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.82rem, 2.7vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin-bottom: 0.15rem;
+}
+
+.terrace-title {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.85rem, 6.2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.22;
+  background: linear-gradient(135deg, #6e5220 0%, #9b7736 52%, #684c1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.3rem;
+}
+
+.terrace-tiny-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 120px;
+  margin: 0.15rem auto 0.5rem;
+  color: var(--gold);
+}
+
+.terrace-tiny-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 159, 84, 0.7), transparent);
+}
+
+.terrace-tiny-divider i {
+  font-style: normal;
+  font-size: 0.72rem;
+}
+
+.terrace-invite-line {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(0.82rem, 2.6vw, 0.94rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* फुलांच्या गोलाकार आसनावरील ३डी तीर्थंकर मूर्ती, कमळ सिंहासन व वरील छत्र कंटेनर */
+.terrace-murti-slot {
+  position: absolute;
+  left: 50%;
+  margin-left: -21%;
+  bottom: 18.8%;
+  width: 42%;
+  aspect-ratio: 4 / 5;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-aura-glow {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 224, 0.85) 0%,
+    rgba(235, 200, 128, 0.3) 44%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  animation: aura-breathe 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.hero-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.terrace-bottom-cta {
+  position: absolute;
+  bottom: max(2.2%, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  max-width: 92vw;
+}
+
+/* थर २: बाहेरील कमानीदार प्रवेशद्वार व आतल्या दिशेने झुकणारा दरवाजा */
+.door-layer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 48% 55%;
+  transition:
+    transform 1.35s cubic-bezier(0.24, 0.72, 0.28, 1) 0.55s,
+    opacity 0.7s ease 1.15s,
+    visibility 0s linear 1.85s;
+}
+
+.door-layer-overlay--zooming {
+  pointer-events: none;
+  transform: scale(1.72);
+  opacity: 0;
+}
+
+.door-layer-overlay--gone {
+  pointer-events: none;
+  transform: scale(1.75);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ७६८:१३७६ प्रमाणबद्ध मुख्य प्रवेशद्वार फ्रेम */
+.archway-frame-box {
+  position: relative;
+  height: 100%;
+  width: max(100%, calc(100dvh * 768 / 1376));
+  aspect-ratio: 768 / 1376;
+  flex-shrink: 0;
+  transform: translateX(3.5%);
+}
+
+@media (min-width: 520px) {
+  .archway-frame-box {
+    transform: none;
+  }
+}
+
+.doorway-foreground-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 16;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* दरवाजाच्या अचूक कमानीतील चौकट */
+.door-opening-slot {
+  position: absolute;
+  left: 17.969%;
+  top: 14.099%;
+  width: 55.339%;
+  height: 70.712%;
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* वगळा (Skip) बटण */
+.arch-skip-btn {
+  position: absolute;
+  top: max(1.05rem, env(safe-area-inset-top));
+  left: max(1.05rem, env(safe-area-inset-left));
+  z-index: 30;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 6px 18px rgba(44, 36, 29, 0.16);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.arch-skip-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+/* ३डी आतल्या दिशेने उघडणारा सेज-ग्रीन दरवाजा */
+.door-perspective {
+  perspective: 1250px;
+  z-index: 12;
+}
+
+.sage-door-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition: transform 1.45s cubic-bezier(0.24, 0.72, 0.28, 1);
+}
+
+/* उजव्या बाजूने आतल्या दिशेने (-98deg) वास्तविक दरवाजाप्रमाणे उघडणे */
+.sage-door-btn--open {
+  transform: rotateY(-98deg);
+}
+
+.sage-door-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(-8px 6px 18px rgba(24, 32, 20, 0.34));
+}
+
+/* पितळी कडीभोवती चमकणारे वलय व "उघडण्यासाठी स्पर्श करा" */
+.door-knocker-overlay {
+  position: absolute;
+  left: 50%;
+  top: 29.8%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.door-knocker-overlay--hidden {
+  opacity: 0;
+}
+
+.door-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 251, 236, 0.85);
+  transform: translate(-50%, -56%);
+  animation: door-ring-pulse 2.4s ease-out infinite;
+}
+
+.door-pulse-ring--outer {
+  width: 140px;
+  height: 140px;
+  border-color: rgba(255, 251, 236, 0.45);
+  animation-delay: 0.75s;
+}
+
+.door-tap-pill {
+  margin-top: 4.35rem;
+  font-family: var(--font-sans-mr);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #fffdf8;
+  white-space: nowrap;
+  background: rgba(54, 70, 49, 0.5);
+  backdrop-filter: blur(4px);
+  padding: 0.28rem 0.92rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 249, 230, 0.6);
+  box-shadow: 0 4px 14px rgba(20, 28, 18, 0.26);
+}
+
+.btn-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: #fffdf8;
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.76rem, 2.2vw, 0.86rem);
+  font-weight: 500;
+  line-height: 1.3;
+  border: 1px solid rgba(223, 192, 127, 0.55);
+  box-shadow:
+    0 10px 24px -8px rgba(70, 88, 71, 0.48),
+    0 0 0 3px rgba(198, 159, 84, 0.16);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-enter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transition: left 0.7s ease;
+}
+
+.btn-enter:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px -8px rgba(70, 88, 71, 0.52),
+    0 0 0 5px rgba(198, 159, 84, 0.22);
+}
+
+.btn-enter:hover::after {
+  left: 140%;
+}
+
+.btn-enter:active {
+  transform: translateY(0);
+}
+
+.scroll-cue {
+  margin-top: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  opacity: 0.85;
+  animation: gentle-float 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   ०२. सस्नेह निमंत्रण (Main Invitation Card)
+   ========================================================================== */
+.invitation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 0.3rem;
+}
+
+.invitation-paragraph {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.04rem, 3.2vw, 1.16rem);
+  line-height: 1.95;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.invitation-paragraph--highlight {
+  color: var(--ink);
+  font-weight: 500;
+  padding-top: 0.25rem;
+}
+
+.invitation-hosts {
+  margin-top: 1.45rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed rgba(198, 159, 84, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.invitation-hosts__label {
+  font-family: var(--font-serif-mr);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  margin-bottom: 0.15rem;
+}
+
+.invitation-hosts__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.invitation-hosts__name {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1rem, 3.1vw, 1.12rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.kalash-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.85rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(223, 192, 127, 0.25), rgba(92, 112, 93, 0.1));
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   ०३. स्थळ व पत्ता (Venue & Map Card)
+   ========================================================================== */
+.venue-pin-badge {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: rgba(92, 112, 93, 0.11);
+  border: 1px solid rgba(92, 112, 93, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage-dark);
+}
+
+.venue-name {
+  display: inline-block;
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.5rem, 4.8vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  padding: 0.38rem 1.55rem;
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(235, 206, 144, 0.34) 0%, rgba(255, 251, 240, 0.92) 52%, rgba(235, 206, 144, 0.3) 100%);
+  border: 1px solid rgba(198, 159, 84, 0.56);
+  box-shadow:
+    0 8px 20px -8px rgba(140, 106, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #705018;
+}
+
+.venue-address {
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--ink-soft);
+  max-width: 400px;
+  margin: 0 auto 1.35rem;
+  white-space: pre-line;
+}
+
+.map-preview-frame {
+  position: relative;
+  width: 100%;
+  height: 215px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: var(--beige);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), var(--shadow-soft);
+  margin-bottom: 1.25rem;
+}
+
+.map-preview-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(12%) saturate(88%) contrast(98%);
+}
+
+.map-open-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, 0.95);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 6px 16px rgba(44, 36, 29, 0.18);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.map-open-pill:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.venue-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 380px) {
+  .venue-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-pill--sage {
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: #fffdf8;
+  box-shadow: var(--shadow-pill);
+}
+
+.btn-pill--sage:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(70, 88, 71, 0.4);
+}
+
+.btn-pill--beige {
+  background: var(--beige-soft);
+  color: var(--ink);
+  border: 1px solid var(--border-gold);
+}
+
+.btn-pill--beige:hover {
+  transform: translateY(-2px);
+  background: var(--beige);
+}
+
+/* ==========================================================================
+   ०४. कार्यक्रमाची रूपरेषा व काउंटडाउन
+   ========================================================================== */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(198, 159, 84, 0.25);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.schedule-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-gold-strong);
+}
+
+.schedule-item__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(198, 159, 84, 0.18), rgba(92, 112, 93, 0.1));
+  border: 1px solid rgba(198, 159, 84, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+  margin-top: 2px;
+}
+
+.schedule-item__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-item__label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sage-dark);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.1rem;
+}
+
+.schedule-item__value {
+  display: block;
+  font-family: var(--font-serif-mr);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.schedule-note {
+  display: inline-block;
+  width: 100%;
+  font-family: var(--font-serif-mr);
+  font-size: clamp(0.98rem, 3.1vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--sage-dark);
+  background: linear-gradient(135deg, rgba(92, 112, 93, 0.1), rgba(223, 192, 127, 0.18));
+  border: 1px solid rgba(198, 159, 84, 0.42);
+  border-radius: 14px;
+  padding: 0.78rem 1rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0;
+}
+
+/* काउंटडाउन टायमर */
+.countdown-box {
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(198, 159, 84, 0.42);
+}
+
+.countdown-title {
+  font-family: var(--font-serif-mr);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+@media (max-width: 380px) {
+  .countdown-grid {
+    gap: 0.45rem;
+  }
+}
+
+.countdown-tile {
+  background: linear-gradient(175deg, #fffdf8 0%, #f1e6d5 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 0.85rem 0.35rem;
+  box-shadow: 0 8px 18px -10px rgba(74, 56, 32, 0.16);
+}
+
+.countdown-tile__value {
+  display: block;
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sage-dark);
+}
+
+.countdown-tile__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.countdown-completed {
+  padding: 1.15rem 1rem;
+  border-radius: 16px;
+  background: rgba(92, 112, 93, 0.09);
+  border: 1px solid rgba(92, 112, 93, 0.28);
+  font-family: var(--font-serif-mr);
+  font-size: 1.02rem;
+  color: var(--sage-dark);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   ०५. सस्नेह – Waral Family (शेवटचा विभाग)
+   ========================================================================== */
+.closing-card {
+  text-align: center;
+}
+
+.closing-message {
+  font-family: var(--font-serif-mr);
+  font-size: clamp(1.06rem, 3.2vw, 1.2rem);
+  color: var(--ink-soft);
+  margin-bottom: 1.35rem;
+}
+
+.closing-salutation-mr {
+  font-family: var(--font-serif-mr);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  margin-bottom: 0.25rem;
+}
+
+.closing-with-love {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+.closing-family-signature {
+  font-family: var(--font-signature);
+  font-size: clamp(2.45rem, 8.2vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+.closing-family-mr {
+  font-family: var(--font-serif-mr);
+  font-size: 0.95rem;
+  color: var(--sage-dark);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.85rem;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   फ्लोटिंग कंट्रोल्स (संगीत प्लेयर, वर जा बटण, टोस्ट मेसेज)
+   ========================================================================== */
+.floating-music {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.5rem 0.38rem 0.42rem;
+  box-shadow: 0 10px 26px -6px rgba(44, 36, 29, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.floating-music__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: #fffdf8;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.floating-music__btn--playing::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(198, 159, 84, 0.65);
+  animation: pulse-ring 2.1s ease-out infinite;
+}
+
+.floating-music__mute {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  background: var(--beige-soft);
+  transition: background-color 0.2s ease;
+}
+
+.floating-music__mute:hover {
+  background: var(--beige);
+}
+
+.floating-music__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding-right: 0.35rem;
+  display: none;
+}
+
+@media (min-width: 540px) {
+  .floating-music__label {
+    display: inline-block;
+  }
+}
+
+.floating-top-btn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(233, 222, 203, 0.96));
+  border: 1px solid var(--border-gold-strong);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -6px rgba(44, 36, 29, 0.24);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.floating-top-btn:hover {
+  transform: translateY(-3px);
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--sage-dark);
+  color: #fffdf8;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(223, 192, 127, 0.55);
+  box-shadow: 0 14px 32px -8px rgba(44, 36, 29, 0.36);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   अ‍ॅनिमेशन्स (Keyframes)
+   ========================================================================== */
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes gentle-sway-flipped {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(1.6deg);
+  }
+}
+
+@keyframes lamp-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes door-ring-pulse {
+  0% {
+    transform: translate(-50%, -56%) scale(0.86);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -56%) scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* मोबाइलवर अतिरिक्त जागा व स्पष्टता */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
