@@ -1,7 +1,13 @@
 import React from 'react';
 import { Music, Pause, Volume2, VolumeX } from 'lucide-react';
 
-export default function MusicPlayer({ isPlaying, isMuted, onTogglePlay, onToggleMute }) {
+export default function MusicPlayer({
+  isPlaying,
+  isMuted,
+  songTitle = 'संगीत सुरू',
+  onTogglePlay,
+  onToggleMute
+}) {
   return (
     <div className="floating-music" role="region" aria-label="पार्श्वसंगीत नियंत्रण">
       <button
@@ -25,7 +31,7 @@ export default function MusicPlayer({ isPlaying, isMuted, onTogglePlay, onToggle
       </button>
 
       <span className="floating-music__label">
-        {isPlaying ? (isMuted ? 'म्यूट' : 'संगीत सुरू') : 'संगीत'}
+        {isPlaying ? (isMuted ? 'म्यूट' : songTitle) : 'संगीत'}
       </span>
     </div>
   );

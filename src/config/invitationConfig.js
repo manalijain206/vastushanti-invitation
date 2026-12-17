@@ -28,7 +28,8 @@ const invitationConfig = {
     hosts: [
       'स्वर्णमाला बबनराव वारल (जैन)',
       'अल्पा विलासराव वारल (जैन)',
-      'विद्या विकास वारल (जैन)'
+      'विद्या विकास वारल (जैन)',
+      'कु. मनाली, चि. शाश्वत, चि. वीर'
     ]
   },
 
@@ -60,9 +61,9 @@ const invitationConfig = {
       lat: 19.2501097,
       lng: 76.8004583
     },
-    // Google Maps 'Embed' नकाशासाठी अचूक पिन व परिसर झूम (z=17)
+    // Google Maps 'Embed' सॅटेलाइट नकाशासाठी अचूक पिन व परिसर झूम (t=h, z=17)
     mapEmbedUrl:
-      'https://maps.google.com/maps?q=19.2501097,76.8004583&t=&z=17&ie=UTF8&iwloc=B&output=embed',
+      'https://maps.google.com/maps?q=19.2501097,76.8004583&t=h&z=17&ie=UTF8&iwloc=B&output=embed',
     // Google Maps पिन लिंक ("नकाशात पहा" बटणासाठी)
     searchUrl: 'https://maps.app.goo.gl/LbqrzzaRWQn1991ZA',
     // Google Maps दिशानिर्देश लिंक ("मार्ग पहा" बटणासाठी)
@@ -98,10 +99,12 @@ const invitationConfig = {
 
   // संगीत सेटिंग्ज
   audio: {
+    // मराठी पार्श्वसंगीत: "स्वर्ग हा नवा" (दरवाजा उघडताच सुरू होणारे)
+    youtubeVideoId: 'mYnIJB5KDc8',
+    songTitle: 'स्वर्ग हा नवा',
     // जर तुमच्याकडे स्वतःची mp3 फाइल असेल तर public/assets/music.mp3 येथे ठेवा आणि खाली '/assets/music.mp3' द्या.
-    // रिकामे ठेवल्यास शांत व मधुर ध्यानस्थ भारतीय वाद्यसंगीत (Built-in Tanpura & Chimes) आपोआप वाजेल.
     customAudioUrl: '',
-    defaultVolume: 0.24
+    defaultVolume: 0.45
   },
 
   // शेअरिंग मजकूर (WhatsApp / Web Share API)

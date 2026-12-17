@@ -13,7 +13,7 @@ export default function VenueSection({ config, onNotify }) {
     typeof venue.coordinates.lng === 'number';
 
   const resolvedMapEmbedUrl = hasVerifiedCoords
-    ? `https://maps.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}&t=&z=17&ie=UTF8&iwloc=B&output=embed`
+    ? `https://maps.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}&t=h&z=17&ie=UTF8&iwloc=B&output=embed`
     : venue.mapEmbedUrl;
 
   const resolvedSearchUrl =

@@ -26,7 +26,8 @@ export default function App() {
   useEffect(() => {
     audioPlayerRef.current = createAmbientPlayer(
       invitationConfig.audio.customAudioUrl,
-      invitationConfig.audio.defaultVolume
+      invitationConfig.audio.defaultVolume,
+      invitationConfig.audio.youtubeVideoId
     );
 
     return () => {
@@ -72,10 +73,11 @@ export default function App() {
     }
   };
 
-  const handleOpenDoor = async () => {
+  const handleOpenDoor = () => {
     if (doorPhase !== 'closed') return;
+    // मोबाईल व डेस्कटॉप ब्राउझरवर ऑडिओ अनलॉक होण्यासाठी क्लिकबरोबर लगेच पार्श्वसंगीत सुरू करणे
+    startMusicIfNeeded();
     setDoorPhase('opening');
-    await startMusicIfNeeded();
 
     if (phaseTimerRef.current) clearTimeout(phaseTimerRef.current);
     if (messageTimerRef.current) clearTimeout(messageTimerRef.current);
@@ -189,6 +191,7 @@ export default function App() {
       <MusicPlayer
         isPlaying={isPlaying}
         isMuted={isMuted}
+        songTitle={invitationConfig.audio.songTitle}
         onTogglePlay={handleTogglePlay}
         onToggleMute={handleToggleMute}
       />
