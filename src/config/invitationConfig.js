@@ -42,7 +42,7 @@ const invitationConfig = {
     displayDate: 'शुक्रवार, २५ डिसेंबर २०२६',
     dateOnly: '२५ डिसेंबर २०२६',
     dayOfWeek: 'शुक्रवार',
-    time: 'सकाळी १०:३० वाजता',
+    time: 'सकाळी ८ ते आपल्या आगमनापर्यंत',
     ceremonyName: 'वास्तुशांती पूजन व गृहप्रवेश',
     subNote: 'पूजनानंतर स्नेहभोजनाचा आस्वाद घ्यावा ही विनंती.',
     completedMessage:
